@@ -188,7 +188,7 @@ body {
 
 h2 {
     font-size: 1.5rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     border-left: 3px solid var(--verde-destaque);
     padding-left: 0.75rem;
 }
@@ -199,18 +199,17 @@ h2 {
 
 .projetos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
 }
 
 .card-projeto {
     background-color: var(--bg-card);
     border: 1px solid var(--borda-sutil);
-    border-radius: 8px;
-    padding: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden; /* Faz a imagem respeitar os cantos arredondados do topo */
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     transition: transform 0.2s, border-color 0.2s;
 }
 
@@ -219,25 +218,82 @@ h2 {
     border-color: var(--verde-destaque);
 }
 
-.card-projeto h3 {
-    margin-bottom: 0.5rem;
+/* Imagem do Projeto */
+.card-imagem-wrapper {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--borda-sutil);
+    background-color: #0E1410;
 }
 
-.card-projeto p {
+.card-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card-projeto:hover .card-imagem {
+    transform: scale(1.03); /* Zoom sutil ao passar o mouse */
+}
+
+/* Conteúdo interno do card */
+.card-corpo {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.card-projeto h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--texto-principal);
+}
+
+.card-descricao {
     color: var(--texto-secundario);
     font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+}
+
+/* Etiquetas de Tecnologias */
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 1.25rem;
 }
 
-.card-link {
+.tech-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--verde-destaque);
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* Link do Projeto */
+.card-acoes {
+    padding-top: 1rem;
+    border-top: 1px solid var(--borda-sutil);
+}
+
+.card-link {
+    color: var(--texto-principal);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
+    transition: color 0.2s;
 }
 
 .card-link:hover {
-    text-decoration: underline;
+    color: var(--verde-destaque);
 }
 
 /* 4. RODAPÉ (Identidade Horizontal) */
