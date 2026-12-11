@@ -36,3 +36,11 @@ botoesFiltro.forEach(botao => {
         });
     });
 });
+// 3. Pré-seleciona o serviço no formulário de contato via URL (?servico=...)
+const params = new URLSearchParams(window.location.search);
+const servicoEscolhido = params.get('servico');
+const selectAssunto = document.getElementById('assunto');
+
+if (servicoEscolhido && selectAssunto) {
+    selectAssunto.value = servicoEscolhido;
+}
