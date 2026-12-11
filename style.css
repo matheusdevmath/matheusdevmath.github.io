@@ -634,3 +634,74 @@ h2 {
     }
 }
 
+/* =========================================
+   9. CARDS DE SERVIÇOS (OFERTAS)
+   ========================================= */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.75rem;
+}
+
+.servico-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.servico-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--verde-destaque);
+}
+
+.servico-card.destaque {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-card) 100%);
+}
+
+.servico-numero {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--verde-destaque);
+    margin-bottom: 0.75rem;
+}
+
+.servico-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.servico-desc {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.servico-lista {
+    list-style: none;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.servico-lista li {
+    font-size: 0.9rem;
+    color: var(--texto-principal);
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.servico-lista li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--verde-destaque);
+    font-weight: bold;
+}
