@@ -635,15 +635,71 @@ h2 {
 }
 
 /* =========================================
-   9. CARDS DE SERVIÇOS (OFERTAS)
+   9. CATEGORIAS & PACOTES DE SERVIÇOS
    ========================================= */
-.servicos-grid {
+.cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.cat-tab {
+    background-color: var(--bg-card);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borda-sutil);
+    padding: 0.65rem 1.35rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cat-tab:hover {
+    border-color: var(--verde-destaque);
+    color: var(--texto-principal);
+}
+
+.cat-tab.ativo {
+    background-color: var(--verde-destaque);
+    color: #0B0F0C;
+    border-color: var(--verde-destaque);
+}
+
+.cat-painel {
+    display: none;
+}
+
+.cat-painel.ativo {
+    display: block;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.subgrupo-header {
+    margin-bottom: 2rem;
+}
+
+.subgrupo-header h2 {
+    margin-bottom: 0.5rem;
+}
+
+.subgrupo-header p {
+    color: var(--texto-secundario);
+    max-width: 680px;
+}
+.pacotes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 1.75rem;
 }
 
-.servico-card {
+.pacote-card {
     background-color: var(--bg-card);
     border: 1px solid var(--borda-sutil);
     border-radius: 12px;
@@ -654,32 +710,66 @@ h2 {
     transition: transform 0.25s, border-color 0.25s;
 }
 
-.servico-card:hover {
+.pacote-card:hover {
     transform: translateY(-4px);
     border-color: var(--verde-destaque);
 }
 
-.servico-card.destaque {
-    border-color: rgba(16, 185, 129, 0.45);
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-card) 100%);
+.pacote-card.destaque {
+    border-color: rgba(16, 185, 129, 0.5);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-card) 100%);
 }
 
-.servico-numero {
-    display: inline-block;
-    font-size: 0.85rem;
+.pacote-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pacote-tier {
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--verde-destaque);
-    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-.servico-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 0.75rem;
+.badge-popular {
+    background-color: var(--verde-destaque);
+    color: #0B0F0C;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
 }
 
-.servico-desc {
+.badge-unico {
+    background-color: var(--verde-suave);
+    color: var(--verde-destaque);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.pacote-preco {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin: 0.75rem 0 0.5rem 0;
+}
+
+.pacote-preco span {
+    font-size: 0.9rem;
+    font-weight: 400;
     color: var(--texto-secundario);
-    font-size: 0.95rem;
+}
+
+.pacote-resumo {
+    color: var(--texto-secundario);
+    font-size: 0.92rem;
     margin-bottom: 1.5rem;
 }
 
@@ -705,3 +795,4 @@ h2 {
     color: var(--verde-destaque);
     font-weight: bold;
 }
+
