@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | Matheus D’Arrochella</title>
+    <meta name="description" content="Explore os projetos de Python, análise de dados e automação desenvolvidos por Matheus D’Arrochella.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' rx='16' fill='%230B0F0C'/%3E%3Cpath d='M16 62V18L36 38L56 18V26' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3Crect x='51.5' y='34' width='9' height='9' fill='%23F3F4F6'/%3E%3Crect x='51.5' y='51' width='9' height='11' fill='%2310B981'/%3E%3Cpath d='M68 18H78C92 18 102 27 102 40C102 53 92 62 78 62H68' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <header class="navbar container">
+            <a href="index.html" class="brand">
+                <svg viewBox="0 0 110 70" width="40" height="26">
+                    <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                    <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                    <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                    <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                </svg>
+                <span class="brand-divider"></span>
+                <span class="brand-name">Matheus D’Arrochella</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-btn" aria-label="Abrir menu">☰</button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="projetos.html" class="ativo">Projetos</a>
+                <a href="contato.html" class="nav-cta">Contato</a>
+            </nav>
+        </header>
+    </div>
+
+    <main class="container">
+        <section class="page-hero">
+            <h1>Portfólio de Projetos</h1>
+            <p>Uma seleção prática de soluções em desenvolvimento, tratamento de dados e automação de processos.</p>
+        </section>
+
+        <section class="secao">
+            <!-- Botões de Filtro -->
+            <div class="filtros-container">
+                <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
+                <button class="filtro-btn" data-categoria="python">Python</button>
+                <button class="filtro-btn" data-categoria="dados">Análise de Dados</button>
+                <button class="filtro-btn" data-categoria="automacao">Automação</button>
+            </div>
+
+            <div class="projetos-grid">
+                <!-- CARD 1 -->
+                <article class="card-projeto" data-categoria="python dados">
+                    <div class="card-imagem-wrapper">
+                        <img src="assets/projeto-1.png" alt="Capa do Projeto 1" class="card-imagem">
+                        <div class="card-assinatura">
+                            <svg viewBox="0 0 110 70" width="22" height="14">
+                                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                                <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                                <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                                <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-corpo">
+                        <div>
+                            <h3>Projeto 1</h3>
+                            <p class="card-descricao">Descrição detalhada do projeto, arquitetura utilizada e resultados alcançados.</p>
+                        </div>
+                        <div>
+                            <div class="card-tags">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Pandas</span>
+                            </div>
+                            <div class="card-acoes">
+                                <a href="https://github.com" target="_blank" class="card-link">Repositório →</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer container">
+        <div class="footer-identidade">
+            <svg viewBox="0 0 110 70" width="56" height="36">
+                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+            </svg>
+            <div class="footer-divider"></div>
+            <div class="footer-nome">
+                <span>Matheus</span>
+                <span>D’Arrochella</span>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Matheus D’Arrochella. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Matheus D’Arrochella</title>
+    <meta name="description" content="Entre em contato com Matheus D’Arrochella para projetos de desenvolvimento, análise de dados e automação.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' rx='16' fill='%230B0F0C'/%3E%3Cpath d='M16 62V18L36 38L56 18V26' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3Crect x='51.5' y='34' width='9' height='9' fill='%23F3F4F6'/%3E%3Crect x='51.5' y='51' width='9' height='11' fill='%2310B981'/%3E%3Cpath d='M68 18H78C92 18 102 27 102 40C102 53 92 62 78 62H68' fill='none' stroke='%23F4F4F6' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <header class="navbar container">
+            <a href="index.html" class="brand">
+                <svg viewBox="0 0 110 70" width="40" height="26">
+                    <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                    <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                    <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                    <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                </svg>
+                <span class="brand-divider"></span>
+                <span class="brand-name">Matheus D’Arrochella</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-btn" aria-label="Abrir menu">☰</button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="projetos.html">Projetos</a>
+                <a href="contato.html" class="ativo nav-cta">Contato</a>
+            </nav>
+        </header>
+    </div>
+
+    <main class="container">
+        <div class="contato-grid">
+            <div class="contato-info">
+                <h2>Vamos conversar?</h2>
+                <p>Tem um projeto em mente, precisa automatizar um fluxo ou quer trocar uma ideia sobre dados? Preencha o formulário ou me chame diretamente pelos canais abaixo.</p>
+
+                <div class="contato-lista">
+                    <a href="https://github.com" target="_blank" class="contato-item">
+                        <div>
+                            <strong>GitHub</strong>
+                            <div style="font-size: 0.85rem; color: var(--texto-secundario);">@matheusdevmath</div>
+                        </div>
+                        <span>Acessar →</span>
+                    </a>
+
+                    <a href="#" target="_blank" class="contato-item">
+                        <div>
+                            <strong>LinkedIn</strong>
+                            <div style="font-size: 0.85rem; color: var(--texto-secundario);">Matheus D’Arrochella</div>
+                        </div>
+                        <span>Conectar →</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <!-- Crie uma conta gratuita no formspree.io e cole seu endpoint no action abaixo -->
+                <form action="https://formspree.io/f/xeakeojr" method="POST">
+                    <div class="form-grupo">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Como posso te chamar?" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="email">Seu E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="assunto">Assunto</label>
+                        <select id="assunto" name="assunto">
+                            <option value="Projeto / Freelance">Novo Projeto / Solução</option>
+                            <option value="Oportunidade">Oportunidade Profissional</option>
+                            <option value="Networking">Networking / Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte um pouco sobre o que você precisa..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primario" style="width: 100%;">Enviar Mensagem →</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer container">
+        <div class="footer-identidade">
+            <svg viewBox="0 0 110 70" width="56" height="36">
+                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+            </svg>
+            <div class="footer-divider"></div>
+            <div class="footer-nome">
+                <span>Matheus</span>
+                <span>D’Arrochella</span>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Matheus D’Arrochella. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
