@@ -36,11 +36,27 @@ botoesFiltro.forEach(botao => {
         });
     });
 });
-// 3. Pré-seleciona o serviço no formulário de contato via URL (?servico=...)
+
+// 3. Alternância de Abas na página de Serviços
+const abasCategoria = document.querySelectorAll('.cat-tab');
+const paineisCategoria = document.querySelectorAll('.cat-painel');
+
+abasCategoria.forEach(aba => {
+    aba.addEventListener('click', () => {
+        abasCategoria.forEach(a => a.classList.remove('ativo'));
+        paineisCategoria.forEach(p => p.classList.remove('ativo'));
+
+        aba.classList.add('ativo');
+        const alvo = document.getElementById(aba.getAttribute('data-target'));
+        if (alvo) alvo.classList.add('ativo');
+    });
+});
+
+// 4. Preenche automaticamente o serviço/pacote no contato.html
 const params = new URLSearchParams(window.location.search);
 const servicoEscolhido = params.get('servico');
-const selectAssunto = document.getElementById('assunto');
+const campoMensagem = document.getElementById('mensagem');
 
-if (servicoEscolhido && selectAssunto) {
-    selectAssunto.value = servicoEscolhido;
+if (servicoEscolhido && campoMensagem) {
+    campoMensagem.value = `Olá, Matheus! Tenho interesse no serviço: ${servicoEscolhido}.\n\nDetalhes do meu projeto: `;
 }
