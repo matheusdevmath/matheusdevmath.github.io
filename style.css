@@ -1,8 +1,10 @@
 :root {
     --bg-principal: #0B0F0C;
     --bg-card: #141C17;
+    --bg-card-hover: #18221C;
     --verde-destaque: #10B981;
     --verde-hover: #059669;
+    --verde-suave: rgba(16, 185, 129, 0.12);
     --texto-principal: #F3F4F6;
     --texto-secundario: #9CA3AF;
     --borda-sutil: #1F2922;
@@ -23,23 +25,31 @@ body {
     background-color: var(--bg-principal);
     color: var(--texto-principal);
     line-height: 1.6;
+    background-image: radial-gradient(#1F2922 1px, transparent 1px);
+    background-size: 32px 32px;
 }
 
-/* Container centralizado */
-.navbar, main, .footer {
-    max-width: 900px;
+.container {
+    max-width: 1020px;
     margin: 0 auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding: 0 1.5rem;
 }
 
-/* 1. CABEÇALHO */
+/* 1. CABEÇALHO FIXO & NAVEGAÇÃO */
+.header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(11, 15, 12, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borda-sutil);
+}
+
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 1.75rem;
-    padding-bottom: 1.75rem;
+    height: 76px;
 }
 
 .brand {
@@ -65,86 +75,122 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 1.75rem;
 }
 
 .nav-links a {
     color: var(--texto-secundario);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
+    font-weight: 500;
     transition: color 0.2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.ativo {
     color: var(--verde-destaque);
 }
 
-.nav-dot {
-    color: var(--texto-secundario);
-    opacity: 0.5;
+.nav-cta {
+    background-color: var(--verde-suave);
+    color: var(--verde-destaque) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
 }
 
-/* 2. SEÇÃO INICIAL (HERO) */
+.nav-cta:hover {
+    background-color: var(--verde-destaque);
+    color: #0B0F0C !important;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--texto-principal);
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+/* 2. HERO SECTION (PÁGINA INICIAL) */
 .hero {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 3rem;
-    padding: 3.5rem 0 4.5rem 0;
+    gap: 3.5rem;
+    padding: 5rem 0;
     border-bottom: 1px solid var(--borda-sutil);
 }
 
 .hero-conteudo {
-    max-width: 540px;
+    max-width: 580px;
 }
 
 .status-badge {
-    display: inline-block;
-    background-color: rgba(16, 185, 129, 0.12);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--verde-suave);
     color: var(--verde-destaque);
     border: 1px solid rgba(16, 185, 129, 0.25);
     font-size: 0.8rem;
     font-weight: 500;
-    padding: 0.3rem 0.85rem;
+    padding: 0.35rem 0.9rem;
     border-radius: 999px;
     margin-bottom: 1.5rem;
 }
 
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--verde-destaque);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--verde-destaque);
+}
+
 .hero h1 {
-    font-size: 2.75rem;
-    line-height: 1.15;
+    font-size: 3.1rem;
+    line-height: 1.12;
     font-weight: 700;
-    letter-spacing: -0.025em;
-    margin-bottom: 1rem;
-    color: var(--texto-principal);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
 }
 
 .hero-subtitulo {
     color: var(--texto-secundario);
-    font-size: 1.05rem;
-    margin-bottom: 2rem;
-    line-height: 1.6;
+    font-size: 1.1rem;
+    margin-bottom: 2.25rem;
+    line-height: 1.65;
 }
 
 .hero-subtitulo strong {
     color: var(--texto-principal);
-    font-weight: 600;
 }
 
 .hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin-bottom: 2.75rem;
 }
 
-.btn-primario {
-    display: inline-block;
-    background-color: var(--verde-destaque);
-    color: #0B0F0C;
-    padding: 0.75rem 1.5rem;
+.btn-primario, .btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.6rem;
     border-radius: 8px;
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
-    transition: background-color 0.2s, transform 0.15s;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primario {
+    background-color: var(--verde-destaque);
+    color: #0B0F0C;
 }
 
 .btn-primario:hover {
@@ -152,76 +198,140 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-secundario {
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border: 1px solid var(--borda-sutil);
+}
+
+.btn-secundario:hover {
+    border-color: var(--verde-destaque);
+    transform: translateY(-2px);
+}
+
 .hero-stack {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     color: var(--texto-secundario);
-    opacity: 0.8;
 }
 
 .hero-stack .dot {
     color: var(--verde-destaque);
-    margin: 0 0.35rem;
+    margin: 0 0.4rem;
 }
 
-/* Foto em formato card vertical com cantos arredondados */
 .hero-foto-wrapper {
+    position: relative;
     flex-shrink: 0;
 }
 
+.hero-foto-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), transparent 60%);
+    border-radius: 20px;
+    z-index: -1;
+}
+
 .hero-foto {
-    width: 210px;
-    height: 255px;
+    width: 240px;
+    height: 290px;
     border-radius: 16px;
     object-fit: cover;
     border: 1px solid var(--borda-sutil);
     background-color: var(--bg-card);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    display: block;
 }
 
-/* 3. SEÇÕES E PROJETOS */
+/* 3. SEÇÕES GERAIS & CABEÇALHO DE PÁGINA INTERNA */
 .secao {
-    padding: 3.5rem 0;
+    padding: 4.5rem 0;
     border-bottom: 1px solid var(--borda-sutil);
 }
 
-h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    border-left: 3px solid var(--verde-destaque);
-    padding-left: 0.75rem;
+.secao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.25rem;
+    gap: 1rem;
 }
 
-.secao > p {
+h2 {
+    font-size: 1.75rem;
+    border-left: 3px solid var(--verde-destaque);
+    padding-left: 0.85rem;
+    letter-spacing: -0.02em;
+}
+
+.page-hero {
+    padding: 4rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--borda-sutil);
+}
+
+.page-hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.page-hero p {
     color: var(--texto-secundario);
+    max-width: 620px;
+    font-size: 1.05rem;
+}
+/* 4. CARDS DE PROJETOS + ASSINATURA MD */
+.filtros-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.filtro-btn {
+    background-color: var(--bg-card);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borda-sutil);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filtro-btn:hover,
+.filtro-btn.ativo {
+    background-color: var(--verde-suave);
+    color: var(--verde-destaque);
+    border-color: var(--verde-destaque);
 }
 
 .projetos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.75rem;
 }
 
 .card-projeto {
     background-color: var(--bg-card);
     border: 1px solid var(--borda-sutil);
     border-radius: 12px;
-    overflow: hidden; /* Faz a imagem respeitar os cantos arredondados do topo */
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.25s, border-color 0.25s;
 }
 
 .card-projeto:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     border-color: var(--verde-destaque);
 }
 
-/* Imagem do Projeto */
 .card-imagem-wrapper {
+    position: relative;
     width: 100%;
-    height: 190px;
+    height: 200px;
     overflow: hidden;
     border-bottom: 1px solid var(--borda-sutil);
     background-color: #0E1410;
@@ -231,14 +341,26 @@ h2 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.35s ease;
 }
 
 .card-projeto:hover .card-imagem {
-    transform: scale(1.03); /* Zoom sutil ao passar o mouse */
+    transform: scale(1.04);
 }
 
-/* Conteúdo interno do card */
+.card-assinatura {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(11, 15, 12, 0.85);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--borda-sutil);
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+}
+
 .card-corpo {
     padding: 1.5rem;
     display: flex;
@@ -248,23 +370,20 @@ h2 {
 }
 
 .card-projeto h3 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     margin-bottom: 0.6rem;
-    color: var(--texto-principal);
 }
 
 .card-descricao {
     color: var(--texto-secundario);
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 0.94rem;
     margin-bottom: 1.5rem;
 }
 
-/* Etiquetas de Tecnologias */
 .card-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
     margin-bottom: 1.25rem;
 }
 
@@ -272,16 +391,17 @@ h2 {
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--verde-destaque);
-    background-color: rgba(16, 185, 129, 0.1);
+    background-color: var(--verde-suave);
     border: 1px solid rgba(16, 185, 129, 0.22);
-    padding: 0.25rem 0.65rem;
+    padding: 0.22rem 0.65rem;
     border-radius: 999px;
 }
 
-/* Link do Projeto */
 .card-acoes {
     padding-top: 1rem;
     border-top: 1px solid var(--borda-sutil);
+    display: flex;
+    justify-content: space-between;
 }
 
 .card-link {
@@ -296,10 +416,118 @@ h2 {
     color: var(--verde-destaque);
 }
 
-/* 4. RODAPÉ (Identidade Horizontal) */
+/* 5. PILARES / HABILIDADES */
+.pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.pilar-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 12px;
+    padding: 1.75rem;
+}
+
+.pilar-card h3 {
+    color: var(--verde-destaque);
+    font-size: 1.15rem;
+    margin-bottom: 0.65rem;
+}
+
+.pilar-card p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+/* 6. FORMULÁRIO DE CONTATO */
+.contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+    padding: 4rem 0;
+}
+
+.contato-info h2 {
+    margin-bottom: 1rem;
+}
+
+.contato-info p {
+    color: var(--texto-secundario);
+    margin-bottom: 2rem;
+}
+
+.contato-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contato-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-sutil);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--texto-principal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s;
+}
+
+.contato-item:hover {
+    border-color: var(--verde-destaque);
+}
+
+.contato-item span {
+    color: var(--verde-destaque);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.form-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-sutil);
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.form-grupo {
+    margin-bottom: 1.25rem;
+}
+
+.form-grupo label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+    color: var(--texto-principal);
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    border-color: var(--verde-destaque);
+}
+
+/* 7. RODAPÉ (IDENTIDADE HORIZONTAL) */
 .footer {
-    padding-top: 3.5rem;
-    padding-bottom: 3rem;
+    padding: 4rem 0 3rem 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -330,13 +558,15 @@ h2 {
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
 }
 
 .footer-links a {
     color: var(--texto-secundario);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     transition: color 0.2s;
 }
 
@@ -350,30 +580,57 @@ h2 {
     opacity: 0.7;
 }
 
-/* Responsividade para Celular */
-@media (max-width: 680px) {
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 2rem;
-        padding-top: 2rem;
-    }
-
-    .hero h1 {
-        font-size: 2.15rem;
-    }
-
-    .hero-foto {
-        width: 180px;
-        height: 220px;
+/* 8. RESPONSIVIDADE (TABLET & CELULAR) */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
     }
 
     .nav-links {
         display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-card);
+        border-bottom: 1px solid var(--borda-sutil);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.25rem;
+    }
+
+    .nav-links.aberto {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 3rem 0;
+        gap: 2.25rem;
+    }
+
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .hero-acoes {
+        justify-content: center;
+    }
+
+    .hero-foto {
+        width: 190px;
+        height: 230px;
+    }
+
+    .secao-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contato-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
     }
 }
 
-a:hover {
-    color: var(--verde-hover);
-    text-decoration: underline;
-}
