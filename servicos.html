@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serviços & Soluções | Matheus D’Arrochella</title>
-    <meta name="description" content="Serviços de desenvolvimento Python, automação de processos, análise de dados e criação de páginas web.">
+    <title>Serviços & Pacotes | Matheus D’Arrochella</title>
+    <meta name="description" content="Catálogo de serviços e pacotes em Desenvolvimento Web, Cartões Digitais, Cardápios, Landing Pages e Tratamento de Dados.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' rx='16' fill='%230B0F0C'/%3E%3Cpath d='M16 62V18L36 38L56 18V26' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3Crect x='51.5' y='34' width='9' height='9' fill='%23F3F4F6'/%3E%3Crect x='51.5' y='51' width='9' height='11' fill='%2310B981'/%3E%3Cpath d='M68 18H78C92 18 102 27 102 40C102 53 92 62 78 62H68' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -39,60 +39,204 @@
         <section class="page-hero">
             <span class="status-badge">
                 <span class="status-dot"></span>
-                Soluções sob medida
+                Catálogo de Soluções
             </span>
-            <h1>Serviços que eu ofereço</h1>
-            <p>Transformo tarefas manuais e dados desorganizados em sistemas rápidos, claros e automatizados para o seu negócio ou projeto.</p>
-        </section>
+            <h1>Serviços & Pacotes</h1>
+            <p>Escolha uma categoria abaixo para explorar pacotes sob medida para presença digital ou soluções pontuais em dados e automação.</p>
 
-        <section class="secao">
-            <div class="servicos-grid">
-                <!-- SERVIÇO 1 -->
-                <div class="servico-card">
-                    <div>
-                        <span class="servico-numero">01</span>
-                        <h3>Automação de Processos</h3>
-                        <p class="servico-desc">Elimine trabalho manual repetitivo com scripts inteligentes que executam rotinas em segundos.</p>
-                        <ul class="servico-lista">
-                            <li>Extração e coleta de dados (Web Scraping)</li>
-                            <li>Integração entre planilhas, APIs e sistemas</li>
-                            <li>Geração automática de relatórios e envios</li>
-                        </ul>
-                    </div>
-                    <a href="contato.html?servico=Automação" class="btn-secundario" style="width: 100%;">Solicitar orçamento →</a>
-                </div>
-
-                <!-- SERVIÇO 2 -->
-                <div class="servico-card destaque">
-                    <div>
-                        <span class="servico-numero">02</span>
-                        <h3>Organização & Análise de Dados</h3>
-                        <p class="servico-desc">Estruture bases bagunçadas e visualize indicadores claros para tomar decisões com segurança.</p>
-                        <ul class="servico-lista">
-                            <li>Limpeza e padronização de planilhas (ETL)</li>
-                            <li>Análise exploratória com Python e Pandas</li>
-                            <li>Dashboards e painéis visuais interativos</li>
-                        </ul>
-                    </div>
-                    <a href="contato.html?servico=Dados" class="btn-primario" style="width: 100%;">Solicitar orçamento →</a>
-                </div>
-
-                <!-- SERVIÇO 3 -->
-                <div class="servico-card">
-                    <div>
-                        <span class="servico-numero">03</span>
-                        <h3>Desenvolvimento Web & Ferramentas</h3>
-                        <p class="servico-desc">Criação de landing pages rápidas, sistemas internos leves e aplicações sob medida.</p>
-                        <ul class="servico-lista">
-                            <li>Landing pages profissionais e responsivas</li>
-                            <li>Ferramentas internas e calculadoras web</li>
-                            <li>Deploy e configuração completa no ar</li>
-                        </ul>
-                    </div>
-                    <a href="contato.html?servico=Desenvolvimento" class="btn-secundario" style="width: 100%;">Solicitar orçamento →</a>
-                </div>
+            <div class="cat-tabs" role="tablist">
+                <button class="cat-tab ativo" data-target="cat-web">Desenvolvimento Web</button>
+                <button class="cat-tab" data-target="cat-dados">Dados & Planilhas</button>
+                <button class="cat-tab" data-target="cat-automacao">Automação</button>
             </div>
         </section>
+        <!-- CATEGORIA 1: DESENVOLVIMENTO WEB -->
+        <div id="cat-web" class="cat-painel ativo">
+            
+            <!-- SUBGRUPO A: CARTÕES DIGITAIS -->
+            <section class="secao">
+                <div class="subgrupo-header">
+                    <h2>Cartões Digitais Interativos</h2>
+                    <p>Substitua o cartão de papel por um link rápido e profissional com botões diretos para WhatsApp, redes sociais e portfólio.</p>
+                </div>
+
+                <div class="pacotes-grid">
+                    <div class="pacote-card">
+                        <div>
+                            <span class="pacote-tier">Essencial</span>
+                            <div class="pacote-preco">R$ 150 <span>/ único</span></div>
+                            <p class="pacote-resumo">Ideal para profissionais autônomos que precisam de presença rápida.</p>
+                            <ul class="servico-lista">
+                                <li>Foto de perfil, nome e bio curta</li>
+                                <li>Até 4 botões de links (WhatsApp, Instagram, etc.)</li>
+                                <li>Paleta de cores personalizada</li>
+                                <li>Hospedagem gratuita configurada</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Cartão Digital - Essencial" class="btn-secundario" style="width: 100%;">Contratar Essencial →</a>
+                    </div>
+
+                    <div class="pacote-card destaque">
+                        <div>
+                            <div class="pacote-topo">
+                                <span class="pacote-tier">Profissional</span>
+                                <span class="badge-popular">Mais pedido</span>
+                            </div>
+                            <div class="pacote-preco">R$ 280 <span>/ único</span></div>
+                            <p class="pacote-resumo">Para quem quer transmitir mais autoridade e facilitar o salvamento do contato.</p>
+                            <ul class="servico-lista">
+                                <li>Tudo do pacote Essencial</li>
+                                <li>Botão "Salvar na Agenda" (arquivo vCard)</li>
+                                <li>Links ilimitados + ícones personalizados</li>
+                                <li>QR Code personalizado para impressão</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Cartão Digital - Profissional" class="btn-primario" style="width: 100%;">Contratar Profissional →</a>
+                    </div>
+
+                    <div class="pacote-card">
+                        <div>
+                            <span class="pacote-tier">Premium</span>
+                            <div class="pacote-preco">R$ 450 <span>/ único</span></div>
+                            <p class="pacote-resumo">Experiência completa com identidade visual exclusiva e vitrine rápida.</p>
+                            <ul class="servico-lista">
+                                <li>Tudo do pacote Profissional</li>
+                                <li>Mini-galeria de fotos ou serviços em destaque</li>
+                                <li>Animações sutis e domínio próprio configurado</li>
+                                <li>1 rodada de ajustes grátis após entrega</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Cartão Digital - Premium" class="btn-secundario" style="width: 100%;">Contratar Premium →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUBGRUPO B: CARDÁPIOS, CATÁLOGOS E LANDING PAGES -->
+            <section class="secao">
+                <div class="subgrupo-header">
+                    <h2>Catálogos, Cardápios & Landing Pages</h2>
+                    <p>Estruturas completas focadas em conversão, vendas e apresentação de produtos.</p>
+                </div>
+
+                <div class="pacotes-grid">
+                    <div class="pacote-card">
+                        <div>
+                            <span class="pacote-tier">Cardápios Digitais</span>
+                            <div class="pacote-preco">A partir de R$ 350</div>
+                            <p class="pacote-resumo">Disponível nas versões <strong>Básico</strong> (visualização) ou <strong>Completo</strong> (pedido direto no WhatsApp).</p>
+                            <ul class="servico-lista">
+                                <li>Divisão por categorias (Lanches, Bebidas, Combos)</li>
+                                <li>Fotos dos pratos e destaque de promoções</li>
+                                <li>Acesso instantâneo via QR Code nas mesas</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Cardápio Digital" class="btn-secundario" style="width: 100%;">Ver opções & orçar →</a>
+                    </div>
+
+                    <div class="pacote-card">
+                        <div>
+                            <span class="pacote-tier">Catálogos & Vitrines</span>
+                            <div class="pacote-preco">A partir de R$ 490</div>
+                            <p class="pacote-resumo">Disponível nos pacotes <strong>Vitrine</strong> (até 20 itens) e <strong>Catálogo Pro</strong> (filtros e busca).</p>
+                            <ul class="servico-lista">
+                                <li>Exibição organizada com fotos e especificações</li>
+                                <li>Botão de interesse direto por produto</li>
+                                <li>Layout 100% adaptado para celular</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Catálogo / Vitrine" class="btn-secundario" style="width: 100%;">Ver opções & orçar →</a>
+                    </div>
+
+                    <div class="pacote-card">
+                        <div>
+                            <span class="pacote-tier">Landing Pages</span>
+                            <div class="pacote-preco">A partir de R$ 650</div>
+                            <p class="pacote-resumo">Disponível nos pacotes <strong>Conversão</strong> (página única) e <strong>Autoridade</strong> (multipáginas + SEO).</p>
+                            <ul class="servico-lista">
+                                <li>Design exclusivo alinhado à sua marca</li>
+                                <li>Formulário de captação de clientes</li>
+                                <li>Otimização de velocidade e SEO básico</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Landing Page" class="btn-secundario" style="width: 100%;">Ver opções & orçar →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- CATEGORIA 2: DADOS & PLANILHAS (Escopo Único) -->
+        <div id="cat-dados" class="cat-painel">
+            <section class="secao">
+                <div class="subgrupo-header">
+                    <h2>Dados & Planilhas</h2>
+                    <p>Soluções diretas e pontuais para organizar informações bagunçadas e gerar relatórios confiáveis.</p>
+                </div>
+
+                <div class="pacotes-grid">
+                    <div class="pacote-card">
+                        <div>
+                            <div class="pacote-topo">
+                                <span class="pacote-tier">Tratamento de Planilhas</span>
+                                <span class="badge-unico">Escopo Único</span>
+                            </div>
+                            <div class="pacote-preco">A partir de R$ 250</div>
+                            <p class="pacote-resumo">Limpeza, padronização e cruzamento de bases em Excel ou CSV usando Python.</p>
+                            <ul class="servico-lista">
+                                <li>Remoção de duplicatas e correção de formatação</li>
+                                <li>Unificação de múltiplas planilhas em uma base limpa</li>
+                                <li>Entrega do arquivo tratado + resumo dos dados</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Tratamento de Planilhas" class="btn-primario" style="width: 100%;">Solicitar análise →</a>
+                    </div>
+
+                    <div class="pacote-card">
+                        <div>
+                            <div class="pacote-topo">
+                                <span class="pacote-tier">Análise Exploratória</span>
+                                <span class="badge-unico">Escopo Único</span>
+                            </div>
+                            <div class="pacote-preco">A partir de R$ 400</div>
+                            <p class="pacote-resumo">Diagnóstico visual dos seus números para identificar gargalos e oportunidades.</p>
+                            <ul class="servico-lista">
+                                <li>Gráficos claros e indicadores principais (KPIs)</li>
+                                <li>Identificação de padrões e tendências</li>
+                                <li>Relatório executivo pronto para apresentação</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Análise Exploratória de Dados" class="btn-secundario" style="width: 100%;">Solicitar análise →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CATEGORIA 3: AUTOMAÇÃO -->
+        <div id="cat-automacao" class="cat-painel">
+            <section class="secao">
+                <div class="subgrupo-header">
+                    <h2>Automação de Tarefas</h2>
+                    <p>Robôs e scripts sob medida para eliminar trabalho repetitivo no computador.</p>
+                </div>
+
+                <div class="pacotes-grid">
+                    <div class="pacote-card">
+                        <div>
+                            <div class="pacote-topo">
+                                <span class="pacote-tier">Script Sob Medida</span>
+                                <span class="badge-unico">Projeto Único</span>
+                            </div>
+                            <div class="pacote-preco">Sob consulta</div>
+                            <p class="pacote-resumo">Automatize preenchimento de sistemas, coleta de dados ou envio de relatórios.</p>
+                            <ul class="servico-lista">
+                                <li>Mapeamento do fluxo manual atual</li>
+                                <li>Desenvolvimento em Python com log de execução</li>
+                                <li>Manual simples de uso e suporte na instalação</li>
+                            </ul>
+                        </div>
+                        <a href="contato.html?servico=Automação Sob Medida" class="btn-primario" style="width: 100%;">Descrever minha tarefa →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer class="footer container">
