@@ -3,114 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matheus D’Arrochella | Desenvolvimento • Dados • Soluções</title>
     
-    <!-- Favicon com o Monograma MD em SVG -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' rx='16' fill='%230B0F0C'/%3E%3Cpath d='M16 62V18L36 38L56 18V26' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Crect x='51.5' y='34' width='9' height='9' fill='%23F3F4F6'/%3E%3Crect x='51.5' y='51' width='9' height='11' fill='%2310B981'/%3E%3Cpath d='M68 18H78C92 18 102 27 102 40C102 53 92 62 78 62H68' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
+    <!-- SEO Básico -->
+    <title>Matheus D’Arrochella | Desenvolvimento, Dados e Soluções</title>
+    <meta name="description" content="Portfólio de Matheus D’Arrochella. Desenvolvimento Python, análise de dados, automação e soluções tecnológicas sob medida.">
+    <meta name="keywords" content="Matheus D'Arrochella, Python, Análise de Dados, Automação, Desenvolvedor, Portfólio">
+    <meta name="author" content="Matheus D’Arrochella">
+
+    <!-- Open Graph (Para visualização ao compartilhar no LinkedIn/WhatsApp) -->
+    <meta property="og:title" content="Matheus D’Arrochella | Desenvolvimento • Dados • Soluções">
+    <meta property="og:description" content="Transformando dados em soluções através de Python, automação e organização de dados.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.io">
+
+    <!-- Favicon Monograma MD -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' rx='16' fill='%230B0F0C'/%3E%3Cpath d='M16 62V18L36 38L56 18V26' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3Crect x='51.5' y='34' width='9' height='9' fill='%23F3F4F6'/%3E%3Crect x='51.5' y='51' width='9' height='11' fill='%2310B981'/%3E%3Cpath d='M68 18H78C92 18 102 27 102 40C102 53 92 62 78 62H68' fill='none' stroke='%23F3F4F6' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- CABEÇALHO: Monograma MD + Nome à esquerda | Links separados por ponto à direita -->
-    <header class="navbar">
-        <a href="#" class="brand">
-            <svg class="logo-md" viewBox="0 0 110 70" width="40" height="26" aria-label="Monograma MD">
-                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
-                <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
-                <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
-                <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
-            </svg>
-            <span class="brand-divider"></span>
-            <span class="brand-name">Matheus D’Arrochella</span>
-        </a>
+    <!-- CABEÇALHO -->
+    <div class="header-wrapper">
+        <header class="navbar container">
+            <a href="index.html" class="brand">
+                <svg viewBox="0 0 110 70" width="40" height="26" aria-label="Monograma MD">
+                    <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                    <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                    <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                    <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                </svg>
+                <span class="brand-divider"></span>
+                <span class="brand-name">Matheus D’Arrochella</span>
+            </a>
 
-        <nav class="nav-links">
-            <a href="#sobre">Sobre</a>
-            <span class="nav-dot">·</span>
-            <a href="#projetos">Projetos</a>
-            <span class="nav-dot">·</span>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
+            <button class="menu-toggle" id="menu-btn" aria-label="Abrir menu">☰</button>
 
-    <main>
-        <!-- SEÇÃO INICIAL (HERO): Texto à esquerda e Foto em card vertical à direita -->
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="ativo">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="projetos.html">Projetos</a>
+                <a href="contato.html" class="nav-cta">Contato</a>
+            </nav>
+        </header>
+    </div>
+
+    <main class="container">
+        <!-- HERO SECTION -->
         <section class="hero">
             <div class="hero-conteudo">
-                <span class="status-badge">Disponível para projetos</span>
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    Disponível para projetos
+                </span>
                 
                 <h1>Transformando dados em soluções.</h1>
                 
                 <p class="hero-subtitulo">
-                    Olá, eu sou <strong>Matheus D’Arrochella</strong>. Desenvolvedor Python, html, css, automação e organização/análise de dados.
+                    Olá, eu sou <strong>Matheus D’Arrochella</strong>. Desenvolvimento Python, automação e organização de dados para gerar eficiência real.
                 </p>
 
                 <div class="hero-acoes">
-                    <a href="#projetos" class="btn-primario">Conheça meus projetos →</a>
+                    <a href="projetos.html" class="btn-primario">Conheça meus projetos →</a>
+                    <a href="sobre.html" class="btn-secundario">Minha trajetória</a>
                 </div>
 
                 <p class="hero-stack">
-                    PYTHON <span class="dot">·</span> ANÁLISE DE DADOS <span class="dot">·</span> AUTOMAÇÃO <span class="dot">·</span>DESENVOLVIMENTO WEB
+                    PYTHON <span class="dot">·</span> DATA ANALYSIS <span class="dot">·</span> AUTOMATION
                 </p>
             </div>
 
             <div class="hero-foto-wrapper">
-                <!-- Troque pelo caminho real da sua foto -->
                 <img src="assets/perfil.jpg" alt="Foto de Matheus D’Arrochella" class="hero-foto">
             </div>
         </section>
 
-        <!-- SOBRE MIM -->
-        <section id="sobre" class="secao">
-            <h2>Sobre mim</h2>
-            <p>
-                Estudante de Bacharel em Matemática aplicada e computacional. Conhecimentos: Estatística, Álgebra Linear, Otimização, Python, PostgreSQL, HTML e CSS.
-            </p>
+        <!-- PILARES DE ATUAÇÃO -->
+        <section class="secao">
+            <div class="secao-header">
+                <h2>O que eu construo</h2>
+            </div>
+            <div class="pilares-grid">
+                <div class="pilar-card">
+                    <h3>01. Desenvolvimento</h3>
+                    <p>Criação de scripts robustos, APIs e ferramentas sob medida com foco em código limpo e escalável.</p>
+                </div>
+                <div class="pilar-card">
+                    <h3>02. Dados</h3>
+                    <p>Limpeza, estruturação e análise exploratória para transformar planilhas e bases brutas em decisões claras.</p>
+                </div>
+                <div class="pilar-card">
+                    <h3>03. Soluções</h3>
+                    <p>Automação de tarefas repetitivas e integração de fluxos para economizar horas de trabalho manual.</p>
+                </div>
+            </div>
         </section>
 
-        <!-- VITRINE DE PROJETOS -->
-        <section id="projetos" class="secao">
-            <h2>Projetos em Destaque</h2>
-            
+        <!-- PROJETOS EM DESTAQUE -->
+        <section class="secao">
+            <div class="secao-header">
+                <h2>Projetos em Destaque</h2>
+                <a href="projetos.html" class="card-link">Ver todos os projetos →</a>
+            </div>
+
             <div class="projetos-grid">
                 <!-- PROJETO 1 -->
                 <article class="card-projeto">
                     <div class="card-imagem-wrapper">
-                        <img src="assets/projeto-1.jpg" alt="Capa do Projeto 1" class="card-imagem">
+                        <img src="assets/projeto-1.png" alt="Capa do Projeto 1" class="card-imagem">
+                        <!-- Assinatura MD -->
+                        <div class="card-assinatura" title="Projeto por Matheus D’Arrochella">
+                            <svg viewBox="0 0 110 70" width="22" height="14">
+                                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                                <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
+                                <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
+                                <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
+                            </svg>
+                        </div>
                     </div>
 
                     <div class="card-corpo">
                         <div>
-                            <h3>Catálogo integrado com WhatsApp para delivery.</h3>
+                            <h3>Nome do Seu Projeto 1</h3>
                             <p class="card-descricao">
-                                O sistema funciona como um catálogo/cardápio, por onde o cliente pode selecionar os produtos que quer, conferir o valor do pedido e ser redirecionado para o whatsapp com o texto do pedido pronto e organizado.
+                                Descrição objetiva do problema resolvido, metodologia aplicada e impacto gerado pelo projeto.
                             </p>
                         </div>
 
-                        <div class="card-rodape">
-                            <!-- Etiquetas de Tecnologias -->
+                        <div>
                             <div class="card-tags">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Pandas</span>
+                                <span class="tech-tag">Automação</span>
                             </div>
-
-                            <!-- Links do Projeto -->
                             <div class="card-acoes">
-                                <a href="https://github.com/saladeirosburger/Catalogo-Saladeiros-Burger" target="_blank" class="card-link">Código no GitHub →</a>
+                                <a href="https://github.com" target="_blank" class="card-link">Código no GitHub →</a>
                             </div>
                         </div>
                     </div>
                 </article>
             </div>
         </section>
+    </main>
 
-
-    <!-- RODAPÉ: Versão horizontal da identidade -->
-    <footer id="contato" class="footer">
+    <!-- RODAPÉ -->
+    <footer class="footer container">
         <div class="footer-identidade">
-            <svg class="logo-md-footer" viewBox="0 0 110 70" width="56" height="36" aria-label="Monograma MD">
-                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+            <svg viewBox="0 0 110 70" width="56" height="36" aria-label="Monograma MD">
+                <path d="M10 60V12L32 34L54 12V20" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
                 <rect x="49.5" y="29" width="9" height="9" fill="#F3F4F6"/>
                 <rect x="49.5" y="48" width="9" height="12" fill="#10B981"/>
                 <path d="M67 12H78C93 12 103 22 103 36C103 50 93 60 78 60H67" fill="none" stroke="#F3F4F6" stroke-width="9" stroke-linecap="square"/>
@@ -123,14 +163,16 @@
         </div>
 
         <div class="footer-links">
-            <a href="https://github.com/matheusdevmath" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/in/matheus-d-arrochella" target="_blank">LinkedIn</a>
-            <a href="mailto:darrochellam@gmail.com">E-mail</a>
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="projetos.html">Projetos</a>
+            <a href="contato.html">Contato</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
         </div>
         
         <p class="copyright">© 2026 Matheus D’Arrochella. Todos os direitos reservados.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
-
